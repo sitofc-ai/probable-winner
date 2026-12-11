@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" class="is-locked">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northline Migration</title>
+    <meta
+      name="description"
+      content="Northline Migration follows the snow geese from the Arctic to the southern lakes."
+    />
+    <meta property="og:title" content="Northline Migration" />
+    <meta
+      property="og:description"
+      content="Northline Migration follows the snow geese from the Arctic to the southern lakes."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-state="loading" data-section="1">
+    <!-- 1. Loader -->
+    <div class="loader" id="loader" role="status" aria-label="Loading Northline Migration">
+      <div class="loader-ring" id="loader-ring">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="loader-track" cx="50" cy="50" r="48" />
+          <circle class="loader-arc" id="loader-arc" cx="50" cy="50" r="48" />
+        </svg>
+        <span class="loader-pct" id="loader-pct">0</span>
+      </div>
+      <div class="loader-hint">Click anywhere to enable audio</div>
+    </div>
+
+    <!-- 2. Canvas -->
+    <canvas id="gl-canvas" data-testid="webgl-canvas" aria-hidden="true"></canvas>
+
+    <!-- 3. Header frame -->
+    <header class="frame">
+      <a href="#sky" class="logo" data-scroll-target="sky" aria-label="Northline Migration home">
+        <svg viewBox="0 0 24 38" fill="none" stroke="#eeeff2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2C18.5 7 21.5 15 19.5 23.5C17.8 29.2 14.8 31.8 12 33C9.2 31.8 6.2 29.2 4.5 23.5C2.5 15 5.5 7 12 2Z" />
+          <path d="M12 4V36.5" />
+          <path d="M12 12L17.2 8.8" />
+          <path d="M12 18.5L6.2 14.8" />
+          <path d="M12 24.5L17.6 21" />
+        </svg>
+        <span class="logo-wordmark">
+          <span>NORTHLINE</span>
+          <span>MIGRATION</span>
+        </span>
+      </a>
+
+      <div class="frame-hairline" aria-hidden="true"></div>
+
+      <nav class="side-nav" aria-label="Primary navigation">
+        <a href="#sky" data-scroll-target="sky">The Sky</a>
+        <a href="#birds" data-scroll-target="birds">The Birds</a>
+        <a href="#journey" data-scroll-target="journey">The Journey</a>
+      </nav>
+
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <button type="button" class="sound-btn" id="sound-btn" aria-label="Toggle wind audio" aria-pressed="false">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <!-- Full-screen menu overlay -->
+    <div class="menu-panel" id="menu-panel" aria-hidden="true" role="dialog" aria-label="Navigation menu">
+      <button type="button" class="menu-close" id="menu-close" aria-label="Close menu">✕</button>
+      <nav class="menu-panel-nav" aria-label="Full-screen navigation">
+        <a href="#sky" data-scroll-target="sky">The Sky</a>
+        <a href="#birds" data-scroll-target="birds">The Birds</a>
+        <a href="#journey" data-scroll-target="journey">The Journey</a>
+      </nav>
+    </div>
+
+    <!-- 4. Scroll prompt -->
+    <div class="scroll-prompt" id="scroll-prompt" aria-hidden="true">
+      <span class="scroll-prompt-label">Scroll to explore</span>
+      <span class="scroll-prompt-line"></span>
+    </div>
+
+    <!-- 5. Four fixed UI layers -->
+    <div class="ui-layer is-initial" id="ui-layer-1" data-section="1">
+      <div class="ui-block pos-landing" id="blk-landing">
+        <div class="ui-inner">
+          <p class="kicker">Follow the great migration</p>
+          <h1 class="headline">
+            <span class="l"><span>Ten thousand miles</span></span>
+            <span class="l"><span>on white wings</span></span>
+          </h1>
+        </div>
+      </div>
+
+      <div class="ui-block pos-intro" id="blk-intro">
+        <div class="ui-inner">
+          <p class="intro-text">
+            Every autumn the snow geese leave the Arctic and fly south in flocks so large they turn the sky white.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ui-layer" id="ui-layer-2" data-section="2">
+      <div class="ui-block pos-center" id="blk-project">
+        <div class="ui-inner">
+          <h2 class="headline js-title">
+            <span class="l"><span>Introducing</span></span>
+            <span class="l"><span>Northline Migration</span></span>
+          </h2>
+          <p class="subtitle js-subtitle">
+            <span class="l"><span>Tracking the great flyways</span></span>
+          </p>
+          <p class="copy js-text">
+            <span class="l"><span>A five-year study that follows the snow geese</span></span>
+            <span class="l"><span>from the Arctic tundra to the southern lakes,</span></span>
+            <span class="l"><span>one flock at a time.</span></span>
+          </p>
+          <div class="pill-row js-btns">
+            <button type="button" class="pill-btn" data-scroll-target="journey">The Journey</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ui-block pos-left" id="blk-flyways">
+        <div class="ui-inner">
+          <h2 class="headline js-title">
+            <span class="l"><span>We will follow</span></span>
+            <span class="l"><span>three flyways</span></span>
+          </h2>
+          <p class="copy js-text">
+            <span class="l"><span>From the Arctic coast to the southern wetlands,</span></span>
+            <span class="l"><span>small tags will map every stop the flocks make</span></span>
+            <span class="l"><span>on their way south.</span></span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ui-layer" id="ui-layer-3" data-section="3">
+      <div class="ui-block pos-top" id="blk-ice-remembers">
+        <div class="ui-inner">
+          <h2 class="headline js-title">
+            <span class="l"><span>What the ice</span></span>
+            <span class="l"><span>remembers</span></span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="ui-block pos-right-ice" id="blk-ice-crystals">
+        <div class="ui-inner">
+          <h2 class="headline js-title">
+            <span class="l"><span>It starts with</span></span>
+            <span class="l"><span>ice crystals</span></span>
+          </h2>
+          <p class="copy js-text">
+            <span class="l"><span>Each winter the lake freezes in thin layers.</span></span>
+            <span class="l"><span>The crystals hold a record of the cold, and of</span></span>
+            <span class="l"><span>the open water the geese depend on.</span></span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Magnifier anchor (0x0 centered anchor) -->
+      <div class="mag-anchor" id="mag-anchor" aria-hidden="true">
+        <div class="mag-box" id="mag-box">
+          <svg class="mag-svg" viewBox="0 0 300 300" stroke="#eeeff2" fill="none">
+            <g id="mag-crosshair" stroke-width="1">
+              <line x1="150" y1="132" x2="150" y2="118" />
+              <line x1="150" y1="168" x2="150" y2="182" />
+              <line x1="132" y1="150" x2="118" y2="150" />
+              <line x1="168" y1="150" x2="182" y2="150" />
+            </g>
+            <circle
+              id="mag-ring-1"
+              cx="150"
+              cy="150"
+              r="149"
+              stroke-width="1"
+              stroke-dasharray="460 20 2 20"
+            />
+            <circle
+              id="mag-ring-2"
+              cx="150"
+              cy="150"
+              r="138"
+              stroke-width="0.7"
+              opacity="0.6"
+              stroke-dasharray="2 6"
+            />
+          </svg>
+          <div class="mag-label" id="mag-label">
+            <span class="mag-dot"></span>
+            <span class="mag-label-text">
+              <span>Ice crystals</span>
+              <span class="mag-label-sub">200x zoom</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ui-layer" id="ui-layer-4" data-section="4">
+      <div class="ui-block pos-right" id="blk-formation">
+        <div class="ui-inner">
+          <h2 class="headline js-title">
+            <span class="l"><span>Geese fly in</span></span>
+            <span class="l"><span>perfect formation</span></span>
+          </h2>
+          <p class="copy js-text">
+            <span class="l"><span>Flying in a V saves each bird energy. They take</span></span>
+            <span class="l"><span>turns at the front, so the whole flock can cover</span></span>
+            <span class="l"><span>a thousand miles in a day.</span></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="ui-block pos-close" id="blk-close">
+        <div class="ui-inner">
+          <h2 class="headline js-title">
+            <span class="l"><span>Follow the migration</span></span>
+            <span class="l"><span>with us</span></span>
+          </h2>
+          <div class="pill-row js-btns">
+            <button type="button" class="pill-btn" data-scroll-target="sky">The Sky</button>
+            <button type="button" class="pill-btn" data-scroll-target="birds">The Birds</button>
+            <button type="button" class="pill-btn" data-scroll-target="journey">The Journey</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Empty scroll sections (2600vh total) -->
+    <main class="scroll-track" aria-label="Migration scroll narrative">
+      <section class="sec-1" id="sky" aria-label="The Sky"></section>
+      <section class="sec-2" id="birds" aria-label="The Birds"></section>
+      <section class="sec-3" id="sec-dawn" aria-label="Frozen Dawn"></section>
+      <section class="sec-4" id="journey" aria-label="The Journey"></section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
